@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { cn } from "@/shared/lib/utils";
@@ -115,30 +115,6 @@ export function DashboardLayout() {
     if (currentView === "day" && !selectedDate) setView("today");
   }, [currentView, selectedDate, setView]);
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setSearchOpen(true);
-        return;
-      }
-      // "N" opens quick capture unless the user is typing or a dialog is open.
-      const target = event.target as HTMLElement | null;
-      const typing = target?.closest("input, textarea, select, [contenteditable=true]");
-      const dialogOpen = document.querySelector("[role=dialog], [role=alertdialog]");
-      if (
-        event.key.toLowerCase() === "n" &&
-        !event.metaKey && !event.ctrlKey && !event.altKey &&
-        !typing && !dialogOpen
-      ) {
-        event.preventDefault();
-        addTaskRef.current();
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
-
   // Wait for auth to finish loading before deciding to redirect
   useEffect(() => {
     if (!isAuthLoading && (isAuthError || !user)) router.push("/login");
@@ -175,7 +151,7 @@ export function DashboardLayout() {
     setView(dayReturnView);
   };
 
-  const handleAddTask = (requestedTarget?: unknown) => {
+  const handleAddTask = useCallback((requestedTarget?: unknown) => {
     const limitReached = (tasksQuery.data?.todayActiveCount ?? 0) >= MAX_ACTIVE_TASKS_PER_DAY;
     const target = getTaskAddTarget(requestedTarget, currentView, limitReached);
 
@@ -189,12 +165,31 @@ export function DashboardLayout() {
       setPreSelectedDate(new Date());
     }
     setCreateDialogOpen(true);
-  };
+  }, [tasksQuery.data?.todayActiveCount, currentView, selectedDate]);
 
-  const addTaskRef = useRef(handleAddTask);
   useEffect(() => {
-    addTaskRef.current = handleAddTask;
-  });
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setSearchOpen(true);
+        return;
+      }
+      // "N" opens quick capture unless the user is typing or a dialog is open.
+      const target = event.target as HTMLElement | null;
+      const typing = target?.closest("input, textarea, select, [contenteditable=true]");
+      const dialogOpen = document.querySelector("[role=dialog], [role=alertdialog]");
+      if (
+        event.key.toLowerCase() === "n" &&
+        !event.metaKey && !event.ctrlKey && !event.altKey &&
+        !typing && !dialogOpen
+      ) {
+        event.preventDefault();
+        handleAddTask();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [handleAddTask]);
 
   const handleStartFocus = (task: Task) => startFocus(task);
 
