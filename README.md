@@ -27,7 +27,7 @@
 
 TaskFocus is a full-stack task planner for people who would rather make a manageable plan than stare at an endless list. Capture things before they slip away, choose a realistic focus for today, and keep flexible deadlines flexible.
 
-The application interface is currently in Russian. There is no hosted demo link: run your own local instance to explore it.
+The application interface is currently in Russian. [Open the hosted app](https://taskfocus-eight.vercel.app/) (sign-in required), or start a local instance. A standalone interactive preview is available in the [portfolio case study](https://simifar.github.io/porfolio.site/work/taskfocus/).
 
 ## A look inside
 
