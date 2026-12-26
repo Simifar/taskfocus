@@ -156,7 +156,7 @@ export function TaskRow({
   return (
     <article
       className={cn(
-        "group/row relative rounded-2xl border border-border bg-card transition-[border-color,box-shadow,background-color] duration-150 hover:border-brand/35 hover:shadow-[var(--shadow-panel)]",
+        "taskfocus-row group/row relative rounded-xl border border-border bg-card transition-[border-color,box-shadow,background-color] duration-150 hover:border-brand/35",
         done && "bg-card/50",
         isDragging && "border-brand/50 shadow-lg ring-1 ring-brand/30",
         selection?.checked && "border-brand/40 bg-brand-soft/60",
@@ -189,7 +189,7 @@ export function TaskRow({
               type="button"
               className={cn(
                 "block w-full text-left leading-6 after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring",
-                compact ? "text-sm" : "text-[15px]",
+                compact ? "text-sm" : "text-base",
                 done ? "text-muted-foreground line-through decoration-muted-foreground/50" : "font-medium",
               )}
               onClick={() => onEdit(task)}
@@ -200,7 +200,7 @@ export function TaskRow({
             <p
               className={cn(
                 "break-words leading-6",
-                compact ? "text-sm" : "text-[15px]",
+                compact ? "text-sm" : "text-base",
                 done ? "text-muted-foreground line-through" : "font-medium",
               )}
             >
@@ -265,7 +265,7 @@ export function TaskRow({
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="relative z-10 -my-1 size-11 sm:size-9 shrink-0 text-muted-foreground transition-opacity data-[state=open]:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/row:opacity-100 [@media(hover:hover)]:focus-visible:opacity-100"
+                className="relative z-10 -my-1 size-11 sm:size-9 shrink-0 text-muted-foreground transition-opacity data-[state=open]:opacity-100 "
                 aria-label={`Действия для задачи «${task.title}»`}
               >
                 <MoreHorizontal className="size-4" />

@@ -6,8 +6,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
   --color-brand-soft: var(--brand-soft);
@@ -67,93 +67,97 @@
   --text-muted: color-mix(in oklch, var(--foreground) 62%, transparent);
 }
 
+/* Iris UI design: preserve TaskFocus brand assets; use one calm neutral workspace. */
 :root {
-  /* TaskFocus Brand Kit v1.0: immutable identity, semantic interface tokens. */
   --tf-brand-navy: #172C62;
   --tf-brand-blue: #5278F6;
   --tf-brand-blue-text: #3156CA;
   --tf-brand-tile: #1C326A;
   --tf-brand-inverse: #F2F5FF;
   --tf-brand-inverse-blue: #85A4FF;
-  --tf-surface: #F3F6FF;
+  --tf-surface: #F5F5F7;
   --radius: 0.875rem;
-  --background: var(--tf-surface);
-  --foreground: var(--tf-brand-navy);
-  --card: #FFFFFF;
+  --background: #f5f5f7;
+  --foreground: #1d1d1f;
+  --card: #ffffff;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: var(--tf-brand-blue-text);
-  --primary-foreground: var(--tf-brand-inverse);
-  --secondary: #E9EEFC;
+  --primary: #0066cc;
+  --primary-foreground: #ffffff;
+  --secondary: #ececef;
   --secondary-foreground: var(--foreground);
-  --muted: #EDF1FB;
-  --muted-foreground: #536382;
-  --accent: #E6EDFF;
-  --accent-foreground: var(--tf-brand-blue-text);
-  --destructive: #B4233A;
-  --border: #DAE2F2;
-  --input: #C7D3E9;
-  --ring: var(--tf-brand-blue);
-  --brand: var(--tf-brand-blue-text);
-  --brand-foreground: var(--tf-brand-inverse);
-  --brand-soft: #E9EFFF;
+  --muted: #efeff1;
+  --muted-foreground: #636367;
+  --accent: #e6edf7;
+  --accent-foreground: #0056b2;
+  --destructive: #b42336;
+  --border: #d7d7de;
+  --input: #c3c3cd;
+  --ring: #0066cc;
+  --brand: #0066cc;
+  --brand-foreground: #ffffff;
+  --brand-soft: #e8f1fb;
   --surface-raised: var(--card);
-  --auth-panel: var(--tf-brand-navy);
-  --auth-panel-foreground: var(--tf-brand-inverse);
-  --sidebar: #FFFFFF;
-  --sidebar-foreground: var(--foreground);
+  --auth-panel: #182b44;
+  --auth-panel-foreground: #ffffff;
+  --sidebar: #f0f0f2;
+  --sidebar-foreground: #36363a;
   --sidebar-primary: var(--brand);
   --sidebar-primary-foreground: var(--brand-foreground);
-  --sidebar-accent: var(--brand-soft);
-  --sidebar-accent-foreground: var(--brand);
-  --sidebar-border: var(--border);
+  --sidebar-accent: #dfe1e6;
+  --sidebar-accent-foreground: #1d1d1f;
+  --sidebar-border: #dbdbe1;
   --sidebar-ring: var(--ring);
-  --success: #187047;
-  --success-soft: #E8F5EE;
-  --warning: #8A5713;
-  --warning-soft: #FFF3DA;
+  --success: #24784c;
+  --success-soft: #e5f4eb;
+  --warning: #8a5713;
+  --warning-soft: #fff3da;
   --error: var(--destructive);
   --info: var(--brand);
-  --chart-1: var(--tf-brand-blue);
-  --chart-2: #187047;
+  --chart-1: var(--brand);
+  --chart-2: var(--success);
   --chart-3: var(--tf-brand-navy);
   --chart-4: #85A4FF;
-  --chart-5: #8A5713;
-  --shadow-panel: 0 4px 24px -12px rgb(23 44 98 / 14%);
-  --shadow-dialog: 0 24px 80px -20px rgb(12 20 48 / 35%);
-  --motion-fast: 160ms;
-  --motion-enter: 220ms;
+  --chart-5: var(--warning);
+  --shadow-panel: 0 2px 6px rgb(22 24 30 / 3%);
+  --shadow-dialog: 0 20px 70px -20px rgb(20 23 30 / 32%);
+  --motion-fast: 150ms;
+  --motion-enter: 180ms;
 }
-
 .dark {
   color-scheme: dark;
-  --background: #0C1430;
-  --foreground: var(--tf-brand-inverse);
-  --card: #121F40;
-  --popover: #18284F;
-  --primary: var(--tf-brand-inverse-blue);
-  --primary-foreground: var(--tf-brand-navy);
-  --secondary: #22345B;
-  --muted: #1A2A4C;
-  --muted-foreground: #ADBADA;
-  --accent: var(--tf-brand-tile);
-  --accent-foreground: var(--tf-brand-inverse);
-  --destructive: #FFA4B2;
-  --border: #2C3D63;
-  --input: #3B5078;
-  --ring: var(--tf-brand-inverse-blue);
-  --brand: var(--tf-brand-inverse-blue);
-  --brand-foreground: var(--tf-brand-navy);
-  --brand-soft: var(--tf-brand-tile);
-  --surface-raised: #18284F;
-  --sidebar: #101C39;
-  --success: #83DDB0;
-  --success-soft: #193D34;
-  --warning: #F4CB86;
-  --warning-soft: #3D3327;
-  --auth-panel: var(--tf-brand-tile);
-  --shadow-panel: 0 4px 24px -12px rgb(0 0 0 / 35%);
+  --background: #161617;
+  --foreground: #f5f5f7;
+  --card: #232325;
+  --card-foreground: var(--foreground);
+  --popover: #2a2a2e;
+  --primary: #86baff;
+  --primary-foreground: #112239;
+  --secondary: #303033;
+  --muted: #303033;
+  --muted-foreground: #adadb5;
+  --accent: #303b4b;
+  --accent-foreground: #b8d7ff;
+  --destructive: #ff9aab;
+  --border: #424247;
+  --input: #57575d;
+  --ring: #86baff;
+  --brand: #86baff;
+  --brand-foreground: #112239;
+  --brand-soft: #25364a;
+  --surface-raised: #2a2a2d;
+  --sidebar: #1e1e20;
+  --sidebar-foreground: #d8d8dc;
+  --sidebar-accent: #36363a;
+  --sidebar-accent-foreground: #f5f5f7;
+  --sidebar-border: #3a3a40;
+  --success: #80d7a4;
+  --success-soft: #23392d;
+  --warning: #f2c87e;
+  --warning-soft: #3d3327;
+  --auth-panel: #222a35;
+  --shadow-panel: 0 2px 8px rgb(0 0 0 / 10%);
   --shadow-dialog: 0 24px 80px -20px rgb(0 0 0 / 65%);
 }
 
@@ -340,13 +344,31 @@ select {
 }
 
 @layer components {
-  .workspace-title { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 650; line-height: 1.15; letter-spacing: -0.04em; }
-  .workspace-panel { border: 1px solid var(--border); border-radius: 1.25rem; background: var(--card); box-shadow: var(--shadow-panel); }
+  .workspace-title { font-size: clamp(1.95rem, 3.2vw, 2.75rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.04em; }
+  .workspace-panel { border: 1px solid var(--border); border-radius: 1.375rem; background: var(--card); box-shadow: var(--shadow-panel); }
   .workspace-enter { animation: workspace-enter var(--motion-enter) ease-out both; }
-  .focus-hero { --completion-border: var(--tf-brand-inverse-blue); --ring: var(--tf-brand-inverse-blue); color: var(--tf-brand-inverse); background: var(--tf-brand-navy); border-color: var(--tf-brand-tile); box-shadow: var(--shadow-panel); }
-  .dark .focus-hero { background: var(--tf-brand-tile); border-color: #3B5078; }
-  .focus-hero button[data-slot="button"] { --ring: var(--tf-brand-inverse-blue); }
-  .focus-hero [data-energy-bar="active"] { background: #85A4FF; }
-  .focus-hero [data-energy-bar="inactive"] { background: #3B5078; }
+  .focus-hero { --completion-border: var(--muted-foreground); color: var(--foreground); background: var(--card); border-color: var(--border); box-shadow: var(--shadow-panel); }
+  .focus-hero [data-energy-bar="active"] { background: var(--brand); }
+  .focus-hero [data-energy-bar="inactive"] { background: var(--input); }
+  .taskfocus-workspace { scrollbar-gutter: stable; scrollbar-width: thin; }
+  .taskfocus-sidebar nav { scrollbar-width: thin; }
+  .taskfocus-sidebar [aria-current="page"] { box-shadow: none; }
+  .taskfocus-sidebar nav h2 { font-size: .75rem; text-transform: none; letter-spacing: 0; }
+  .taskfocus-sidebar nav button { font-size: .9rem; }
+  .taskfocus-sidebar nav [aria-current="page"] { background: var(--sidebar-accent); }
+  .taskfocus-row { box-shadow: none; }
+  .taskfocus-row:hover { box-shadow: none; }
+  .taskfocus-row [data-complete] { width: 21px; height: 21px; }
+  .taskfocus-row button[aria-label^="Действия"] { opacity: 1; }
+  .today-overview { display:grid; gap: .85rem; margin-top:1.55rem; }
+  .today-summary { display:flex; flex-direction:column; justify-content:space-between; min-width:0; }
+  .today-summary__number { font-size:clamp(2.6rem,4vw,3.8rem); line-height:1; font-weight:700; letter-spacing:-.07em; font-variant-numeric:tabular-nums; }
+  .today-summary__number small { font-size:.48em; color:var(--muted-foreground); font-weight:550; letter-spacing:-.035em; }
+  .today-summary__stats { display:grid; gap:.5rem; }
+  .today-summary__stat { display:flex; justify-content:space-between; gap:.65rem; font-size:.875rem; }
+  @media(min-width:1200px){ .today-overview { grid-template-columns:minmax(0,1.9fr) minmax(0,1fr); align-items:stretch; } .today-overview .focus-hero { grid-row:1; grid-column:1; } .today-overview .today-summary { grid-column:2; grid-row:1; } .today-overview .today-summary:only-child { grid-column:1/-1; } }
+  @media(max-width:1199px){ .today-summary { display:grid; grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr); gap:.75rem; align-items:center; padding:1rem; } .today-summary > div:last-child { margin-top:0; } .today-summary__stats { gap:.35rem; margin-top:.65rem; } .today-summary__stat { font-size:.78rem; gap:.25rem; } .today-summary__number { font-size:2.15rem; margin-top:.4rem; } .today-summary__number + p { font-size:.75rem; line-height:1.35; } .taskfocus-workspace { scrollbar-gutter:auto; } }
+
 }
+@media(max-width:350px){.today-summary__stat{font-size:.72rem}}
 @keyframes workspace-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }

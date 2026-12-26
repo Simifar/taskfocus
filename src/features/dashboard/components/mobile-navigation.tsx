@@ -128,7 +128,7 @@ export function MobileNavigation({
     <Dialog.Root open={sectionsOpen} onOpenChange={setSectionsOpen}>
       <nav
         aria-label="Основная мобильная навигация"
-        className="z-30 shrink-0 border-t border-border/80 bg-card/95 px-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_28px_-20px_rgba(0,0,0,0.3)] backdrop-blur md:hidden"
+        className="z-30 shrink-0 border-t border-border/80 bg-card px-2 pb-[env(safe-area-inset-bottom)]  lg:hidden"
       >
         <div className="grid grid-cols-5 items-stretch gap-1 py-1">
           {primaryItems.slice(0, 2).map(({ view, label, icon: Icon }) => (
@@ -138,7 +138,7 @@ export function MobileNavigation({
               onClick={() => selectView(view)}
               aria-current={activeSection === view ? "page" : undefined}
               className={cn(
-                "flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand",
+                "flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand",
                 activeSection === view ? "bg-brand-soft text-brand" : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -153,7 +153,7 @@ export function MobileNavigation({
             aria-label="Добавить задачу"
             className="flex min-h-16 items-center justify-center rounded-xl focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand"
           >
-            <span className="flex size-12 items-center justify-center rounded-2xl bg-brand text-brand-foreground shadow-md shadow-brand/20 transition-transform active:scale-95">
+            <span className="flex size-11 items-center justify-center rounded-full bg-brand text-brand-foreground transition-transform active:scale-95">
               <Plus className="size-6" aria-hidden="true" />
             </span>
           </button>
@@ -165,7 +165,7 @@ export function MobileNavigation({
               onClick={() => selectView(view)}
               aria-current={activeSection === view ? "page" : undefined}
               className={cn(
-                "flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand",
+                "flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand",
                 activeSection === view ? "bg-brand-soft text-brand" : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -179,7 +179,7 @@ export function MobileNavigation({
               type="button"
               aria-expanded={sectionsOpen}
               className={cn(
-                "flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand",
+                "flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand",
                 activeSection === "sections" ? "bg-brand-soft text-brand" : "text-muted-foreground hover:text-foreground",
               )}
             >

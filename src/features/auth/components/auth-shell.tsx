@@ -119,7 +119,7 @@ export function AuthShell({
 
         <aside className="relative hidden flex-col justify-between overflow-hidden rounded-[2rem] bg-auth-panel p-9 text-auth-panel-foreground lg:flex xl:p-12">
           <div className="relative z-10 max-w-lg">
-            <div className="mb-10 flex size-24 items-center justify-center rounded-3xl border border-white/15 bg-white/5"><Image unoptimized src="/brand/symbol-inverse.svg" alt="" width={64} height={64} /></div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#CAD7FC]">Спокойный рабочий ритм</p>
+            <div className="mb-10 flex size-24 items-center justify-center rounded-3xl border border-white/15 bg-white/5"><Image unoptimized src="/brand/symbol-inverse.svg" alt="" width={64} height={64} /></div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D2DBEA]">Спокойный рабочий ритм</p>
             <h2 className="mt-6 max-w-md text-4xl font-medium leading-[1.08] tracking-[-0.04em] text-auth-panel-foreground xl:text-5xl">
               Меньше планировать. Больше делать.
             </h2>
@@ -131,16 +131,16 @@ export function AuthShell({
           <ol className="relative z-10 mt-12 list-none space-y-0 p-0">
             {steps.map((step) => (
               <li key={step.number} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 border-t border-auth-panel-foreground/15 py-4">
-                <span className="pt-0.5 font-mono text-xs tabular-nums text-[#CAD7FC]">{step.number}</span>
+                <span className="pt-0.5 font-mono text-xs tabular-nums text-[#D2DBEA]">{step.number}</span>
                 <div>
                   <h3 className="text-sm font-semibold text-auth-panel-foreground">{step.title}</h3>
-                  <p className="mt-1 max-w-sm text-xs leading-5 text-[#CAD7FC]">{step.text}</p>
+                  <p className="mt-1 max-w-sm text-xs leading-5 text-[#D2DBEA]">{step.text}</p>
                 </div>
               </li>
             ))}
           </ol>
 
-          <p className="relative z-10 mt-8 text-xs text-[#CAD7FC]">Без бесконечного списка. Без необходимости всё успеть.</p>
+          <p className="relative z-10 mt-8 text-xs text-[#D2DBEA]">Без бесконечного списка. Без необходимости всё успеть.</p>
         </aside>
       </div>
     </main>

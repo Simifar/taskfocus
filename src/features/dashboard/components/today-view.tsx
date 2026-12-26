@@ -118,13 +118,13 @@ export function TodayView({
   };
 
   return (
-    <div className="mx-auto w-full max-w-4xl pb-6">
+    <div className="mx-auto w-full max-w-5xl pb-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <p className="text-sm font-medium text-muted-foreground first-letter:uppercase">
             {format(today, "EEEE, d MMMM", { locale: ru })}
           </p>
-          <h1 className="mt-2 workspace-title">Сегодня</h1>
+          <h1 className="mt-1 workspace-title">Сегодня</h1>
         </div>
         <Button
           onClick={() => onAddTask(slotsLeft > 0 ? "today" : "inbox")}
@@ -134,19 +134,22 @@ export function TodayView({
         </Button>
       </header>
 
-      {total > 0 && (
-        <DayProgress done={completed.length} active={todayActive.length} slotsLeft={slotsLeft} />
-      )}
-
-      {now && (
-        <NowCard
-          task={now}
-          inFocus={focused !== null}
-          onComplete={onComplete}
-          onEdit={onEdit}
-          onStartFocus={onStartFocus}
-          onOpenFocus={() => expandFocus(true)}
-        />
+      {(total > 0 || now) && (
+        <div className="today-overview">
+          {now && (
+            <NowCard
+              task={now}
+              inFocus={focused !== null}
+              onComplete={onComplete}
+              onEdit={onEdit}
+              onStartFocus={onStartFocus}
+              onOpenFocus={() => expandFocus(true)}
+            />
+          )}
+          {total > 0 && (
+            <DayProgress done={completed.length} active={todayActive.length} slotsLeft={slotsLeft} />
+          )}
+        </div>
       )}
 
       {overdueTasks.length > 0 && (
@@ -193,7 +196,7 @@ export function TodayView({
       {(next.length > 0 || filteredOut || todayActive.length > 1) && (
         <section aria-labelledby="today-next" className="mt-8">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <h2 id="today-next" className="text-sm font-semibold">
+            <h2 id="today-next" className="text-xl font-semibold tracking-tight">
               {now ? "Дальше" : "План"} {next.length > 0 && <span className="font-normal text-muted-foreground">· {next.length}</span>}
             </h2>
             <div role="group" aria-label="Фильтр по энергии" className="flex rounded-lg bg-muted p-0.5">
@@ -269,32 +272,29 @@ export function TodayView({
   );
 }
 
-/** Five slots: green = done, outlined brand = planned, muted = free capacity. */
+/** Completed work and remaining active capacity are separate measurements. */
 function DayProgress({ done, active, slotsLeft }: { done: number; active: number; slotsLeft: number }) {
-  const slots = Math.max(MAX_ACTIVE_TASKS_PER_DAY, done + active);
+  const slots = Math.max(1, done + active);
   return (
-    <div className="workspace-panel mt-6 px-4 py-4 sm:px-5">
-      <div className="flex gap-1" aria-hidden="true">
-        {Array.from({ length: slots }, (_, index) => (
-          <span
-            key={index}
-            className={cn(
-              "h-2 flex-1 rounded-full transition-colors duration-300",
-              index < done ? "bg-success" : index < done + active ? "bg-brand/70" : "bg-muted",
-            )}
-          />
-        ))}
+    <section className="workspace-panel today-summary p-5 sm:p-6" aria-label="Сводка дневного плана">
+      <div>
+        <p className="text-sm font-semibold text-muted-foreground">План дня</p>
+        <div className="today-summary__number mt-3">{done}<small> / {done + active}</small></div>
+        <p className="mt-2 text-sm text-muted-foreground">Готово из плана</p>
       </div>
-      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
-        <span>
-          Осталось <span className="font-semibold text-foreground tabular-nums">{active}</span>
-        </span>
-        <span>
-          Готово <span className="font-semibold text-foreground tabular-nums">{done}</span>
-        </span>
-        <span>{slotsLeft > 0 ? `Свободно мест: ${slotsLeft}` : "План на день заполнен"}</span>
-      </p>
-    </div>
+      <div className="mt-5">
+        <div className="flex gap-1.5" aria-hidden="true">
+          {Array.from({ length: slots }, (_, index) => (
+            <span key={index} className={cn("h-2.5 flex-1 rounded-full transition-colors duration-300", index < done ? "bg-success" : "bg-muted")} />
+          ))}
+        </div>
+        <div className="today-summary__stats mt-4 text-muted-foreground">
+          <div className="today-summary__stat"><span>Осталось</span><strong className="text-foreground tabular-nums">{active}</strong></div>
+          <div className="today-summary__stat"><span>Места до лимита</span><strong className="text-foreground tabular-nums">{slotsLeft}</strong></div>
+        </div>
+        {slotsLeft === 0 && <p className="mt-3 text-xs font-medium text-brand">Лимит: 5 активных</p>}
+      </div>
+    </section>
   );
 }
 
@@ -323,11 +323,11 @@ function NowCard({
     <section
       aria-labelledby="today-now"
       className={cn(
-        "focus-hero mt-5 rounded-3xl border p-5 sm:p-8",
-        inFocus && "ring-2 ring-[#85A4FF]/40",
+        "focus-hero rounded-[1.5rem] border p-5 sm:p-7",
+        inFocus && "ring-2 ring-brand/40",
       )}
     >
-      <p id="today-now" className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#85A4FF]">
+      <p id="today-now" className="flex items-center gap-1.5 text-sm font-semibold text-brand">
         {inFocus ? <Timer className="size-3.5" aria-hidden="true" /> : <Sparkles className="size-3.5" aria-hidden="true" />}
         {inFocus ? "Сейчас в фокусе" : "Следующее действие"}
       </p>
@@ -338,12 +338,12 @@ function NowCard({
         <button
           type="button"
           onClick={() => onEdit(task)}
-          className="min-w-0 flex-1 text-left text-2xl font-semibold leading-8 sm:text-3xl sm:leading-10 tracking-tight break-words hover:underline hover:decoration-muted-foreground/40 hover:underline-offset-4"
+          className="min-w-0 flex-1 text-left text-2xl font-semibold leading-8 sm:text-3xl sm:leading-9 tracking-tight break-words hover:underline hover:decoration-muted-foreground/40 hover:underline-offset-4"
         >
           {task.title}
         </button>
       </div>
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 pl-8 text-xs text-[#CAD7FC]">
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 pl-8 text-xs text-muted-foreground">
         {(task.important || task.urgent) && (
           <span className="inline-flex items-center gap-1.5">
             <span className={cn("size-1.5 rounded-full", EISENHOWER_META[quadrant].dot)} aria-hidden="true" />
@@ -357,22 +357,22 @@ function NowCard({
         {steps.length > 0 && <span className="tabular-nums">Шаги {doneSteps}/{steps.length}</span>}
       </div>
       {nextStep && (
-        <p className="mt-5 ml-8 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm">
-          <span className="text-[#CAD7FC]">Следующий шаг: </span>
+        <p className="mt-5 ml-8 rounded-xl border border-border bg-background px-4 py-3 text-sm">
+          <span className="text-muted-foreground">Следующий шаг: </span>
           {nextStep.title}
         </p>
       )}
       <div className="mt-6 flex flex-wrap gap-3 sm:pl-8">
         {inFocus ? (
-          <Button className="min-h-11 gap-2 bg-[#85A4FF] text-[#172C62] hover:bg-[#A6BDFF]" onClick={onOpenFocus}>
+          <Button className="min-h-11 gap-2 bg-brand text-brand-foreground hover:bg-brand/90" onClick={onOpenFocus}>
             <Maximize2 /> Открыть таймер
           </Button>
         ) : (
-          <Button className="min-h-11 gap-2 bg-[#85A4FF] text-[#172C62] hover:bg-[#A6BDFF]" onClick={() => onStartFocus(task)}>
+          <Button className="min-h-11 gap-2 bg-brand text-brand-foreground hover:bg-brand/90" onClick={() => onStartFocus(task)}>
             <Timer /> Фокус 25 мин
           </Button>
         )}
-        <Button variant="outline" className="min-h-11 gap-2 border-white/25 bg-transparent text-[#F2F5FF] hover:bg-white/10 hover:text-white dark:bg-transparent dark:hover:bg-white/10" onClick={() => onComplete(task)}>
+        <Button variant="outline" className="min-h-11 gap-2 border-border bg-transparent text-foreground hover:bg-muted dark:bg-transparent dark:hover:bg-muted" onClick={() => onComplete(task)}>
           <Check /> Готово
         </Button>
       </div>

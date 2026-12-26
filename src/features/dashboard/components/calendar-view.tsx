@@ -112,7 +112,7 @@ export function CalendarView({
       id: dateKey,
       tasks: dayTasks.slice(0, VISIBLE_PER_DAY),
       className: cn(
-        "group min-w-0 min-h-[64px] bg-card p-0.5 sm:min-h-[84px] sm:p-1 lg:min-h-[152px] lg:p-2",
+        "group min-w-0 min-h-[64px] bg-card p-0.5 sm:min-h-[84px] sm:p-1 lg:min-h-[106px] lg:p-2",
         !inMonth && "bg-muted/40 text-muted-foreground",
       ),
       contentClassName: "hidden space-y-1.5 lg:block",
@@ -151,7 +151,7 @@ export function CalendarView({
           )}
         </div>
       ),
-      empty: <div className="hidden h-10 lg:block" />,
+      empty: <div className="hidden h-5 lg:block" />,
     };
   });
 

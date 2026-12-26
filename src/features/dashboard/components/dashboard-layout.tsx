@@ -208,7 +208,7 @@ export function DashboardLayout() {
   }
 
   return (
-    <div className="flex h-dvh overflow-hidden bg-background">
+    <div className="taskfocus-shell flex h-dvh overflow-hidden bg-background">
       <DashboardSidebar
         user={user ?? null}
         stats={stats}
@@ -220,10 +220,10 @@ export function DashboardLayout() {
       />
 
       <div className="flex-1 flex flex-col overflow-hidden min-w-0">
-        <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-border bg-card/80 px-4 md:px-6 xl:px-10">
+        <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-border bg-background px-4 md:px-6 xl:px-10">
           <div className="flex min-w-0 items-center gap-2">
-            <div className="md:hidden"><BrandLogo className="w-[160px]" /></div>
-            <p className="hidden truncate text-sm text-muted-foreground md:block">Личное пространство <span aria-hidden="true" className="mx-2 text-border">/</span> <span className="font-medium text-foreground">{{ today: "Сегодня", inbox: "Входящие", week: "Неделя", calendar: "Календарь", matrix: "Приоритеты", day: "План дня", archive: "Архив" }[currentView]}</span></p>
+            <div className="lg:hidden"><BrandLogo className="w-[160px]" /></div>
+            <p className="hidden truncate text-sm text-muted-foreground lg:block">Личное пространство <span aria-hidden="true" className="mx-2 text-border">/</span> <span className="font-medium text-foreground">{{ today: "Сегодня", inbox: "Входящие", week: "Неделя", calendar: "Календарь", matrix: "Приоритеты", day: "План дня", archive: "Архив" }[currentView]}</span></p>
           </div>
           <div className="flex shrink-0 items-center gap-1"><ThemeToggle />
           <button
@@ -239,7 +239,7 @@ export function DashboardLayout() {
         <main
           id="main" tabIndex={-1}
           className={cn(
-            "min-h-0 flex-1 overflow-auto px-4 pt-6 md:px-6 md:pt-8 xl:px-10 xl:pt-10",
+            "taskfocus-workspace min-h-0 flex-1 overflow-auto px-4 pt-5 md:px-7 md:pt-8 xl:px-12 xl:pt-10",
             focusSession ? "pb-28" : "pb-8",
           )}
         >

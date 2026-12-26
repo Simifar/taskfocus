@@ -87,16 +87,16 @@ export function DashboardSidebar({
     <aside
       id="dashboard-navigation"
       aria-label="Основная навигация"
-      className="hidden w-[232px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar md:flex xl:w-[256px]"
+      className="taskfocus-sidebar hidden w-[232px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar lg:flex xl:w-[248px]"
     >
-      <div className="px-5 pt-6 pb-2">
-        <BrandLogo className="w-[184px]" />
-        <p className="mt-3 truncate px-1 text-xs text-muted-foreground">
+      <div className="px-5 pt-5 pb-1">
+        <BrandLogo className="w-[166px]" />
+        <p className="mt-2 truncate px-1 text-sm text-muted-foreground">
           {user?.name || user?.username || "Личное пространство"}
         </p>
       </div>
 
-      <nav className="flex-1 space-y-7 overflow-y-auto px-3 py-5" aria-label="Разделы TaskFocus">
+      <nav className="flex-1 space-y-4 overflow-y-auto px-3 py-3" aria-label="Разделы TaskFocus">
         <div className="space-y-1.5">
           <Button
             className="h-11 w-full justify-start gap-2 bg-brand text-sm text-brand-foreground hover:bg-brand/90"
@@ -119,7 +119,7 @@ export function DashboardSidebar({
 
         {navigationGroups.map((group) => (
           <section key={group.label} aria-label={group.label}>
-            <h2 className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            <h2 className="mb-2 px-3 text-xs font-semibold text-muted-foreground">
               {group.label}
             </h2>
             <div className="space-y-1">
@@ -133,7 +133,7 @@ export function DashboardSidebar({
                     variant="ghost"
                     className={cn(
                       "h-11 w-full justify-start gap-3 rounded-lg px-3 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-                      isActive && "bg-sidebar-accent text-sidebar-accent-foreground shadow-[inset_3px_0_0_var(--brand)]",
+                      isActive && "bg-sidebar-accent text-sidebar-accent-foreground ",
                     )}
                     onClick={() => setView(view)}
                     aria-current={isActive ? "page" : undefined}
@@ -153,15 +153,15 @@ export function DashboardSidebar({
         ))}
       </nav>
 
-      <div className="space-y-2 border-t border-border p-3">
-        <p className="px-3 pb-2 text-xs leading-5 text-muted-foreground">До пяти задач в дневном плане. Остальное подождёт во Входящих.</p>
-        <p className="px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+      <div className="space-y-1 border-t border-border p-3">
+        <p className="px-3 pb-1 text-xs leading-4 text-muted-foreground">До пяти задач в дневном плане. Остальное подождёт во Входящих.</p>
+        <p className="px-3 text-xs font-semibold text-muted-foreground">
           Аккаунт
         </p>
         <div className="space-y-1">
           <Button
             variant="ghost"
-            className="h-11 w-full justify-start gap-3 px-2.5 text-sm"
+            className="h-10 w-full justify-start gap-3 px-2.5 text-sm"
             onClick={() => router.push("/profile")}
           >
             <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand/10 text-[11px] font-semibold text-brand">
@@ -171,7 +171,7 @@ export function DashboardSidebar({
           </Button>
           <Button
             variant="ghost"
-            className="h-11 w-full justify-start gap-3 px-3 text-sm"
+            className="h-10 w-full justify-start gap-3 px-3 text-sm"
             onClick={() => router.push("/settings")}
           >
             <Settings2 className="size-4" aria-hidden="true" />

@@ -22,10 +22,10 @@ Personal planning product for people who want a calm pace and a clear next actio
 
 ## Visual system
 
-- Keep Geist Sans for interface text and Geist Mono for timer digits. Use sentence case, moderate heading sizes, and tabular numbers for counts and time.
-- Use a cool-grey canvas with clearly separated raised surfaces, stronger text contrast, and consistent border weight. Let spacing and dividers group ordinary tasks; reserve a filled surface for the recommended next task and modal content.
+- Use native system sans for the interface and system monospace for timer digits. Use sentence case, moderate heading sizes, and tabular numbers for counts and time.
+- Use a neutral-grey canvas with clearly separated raised surfaces, stronger text contrast, and consistent border weight. Let spacing and dividers group ordinary tasks; reserve a filled surface for the recommended next task and modal content.
 - Use blue for primary actions, keyboard focus, and selected navigation. Reserve red, amber, blue, and violet accents for meaningful task states and energy levels; priority must also be named in text so color never carries the meaning alone.
-- Light and dark themes share the same roles and hierarchy. Dark mode uses neutral charcoal rather than green-tinted black; the sign-in story panel uses a deeper charcoal surface in dark mode instead of inverting to a bright block.
+- Light and dark themes share the same roles and hierarchy. Dark mode uses neutral charcoal rather than blue-tinted black; the sign-in story panel uses a deeper charcoal surface in dark mode instead of inverting to a bright block.
 - Avoid decorative grids, glows, unsupported productivity scores, and placeholder task content. Do not add images where task content is clearer without them.
 
 ### Core color roles
@@ -91,3 +91,7 @@ The values live in `src/app/globals.css` so components use the shared theme toke
 - Do not alter the Prisma schema, run database pushes, or migrate stored task data as part of this redesign.
 - Projects are not represented in the current data model. They remain outside this change rather than being simulated with labels or local-only records.
 - Password reset and email delivery remain unavailable until a real token, delivery, and recovery flow is designed.
+
+## Apple-inspired redesign (December 2026)
+
+The approved visual reference is an Apple-style minimal workspace, not a literal Apple product. Keep the existing TaskFocus identity and backend unchanged. Neutral canvas and sidebar, white/charcoal surfaces, accessible blue actions, real task data and a restrained use of status colors. Today uses a compact date/title, large recommended task and a factual daily-capacity summary alongside it on wide screens; on phones the summary and focus card stack. Task rows use lighter boundaries and visible overflow menus, and the settings, planning, and dialog surfaces share the same tokens. No new features or data migrations are implied.

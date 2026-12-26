@@ -82,9 +82,9 @@ function AppearanceSettings() {
                         aria-hidden="true"
                       />
                     </span>
-                    <span aria-hidden="true" className={`mt-3 flex h-14 gap-1.5 rounded-lg border p-2 ${value === "dark" ? "border-[#3B5078] bg-[#0C1430]" : value === "light" ? "border-[#DAE2F2] bg-[#F3F6FF]" : "border-border bg-muted"}`}>
-                      <span className={`w-4 rounded-sm ${value === "dark" ? "bg-[#1C326A]" : "bg-[#D8E3FF]"}`} />
-                      <span className="flex flex-1 flex-col gap-1.5"><span className="h-2 w-2/3 rounded bg-[#5278F6]" /><span className={`h-5 rounded ${value === "dark" ? "bg-[#18284F]" : "bg-white"}`} /></span>
+                    <span aria-hidden="true" className={`mt-3 flex h-14 gap-1.5 rounded-lg border p-2 ${value === "dark" ? "border-[#424247] bg-[#161617]" : value === "light" ? "border-[#d7d7de] bg-[#f5f5f7]" : "border-border bg-muted"}`}>
+                      <span className={`w-4 rounded-sm ${value === "dark" ? "bg-[#36363a]" : "bg-[#e2e2e6]"}`} />
+                      <span className="flex flex-1 flex-col gap-1.5"><span className="h-2 w-2/3 rounded bg-[#0066cc] dark:bg-[#86baff]" /><span className={`h-5 rounded ${value === "dark" ? "bg-[#2a2a2e]" : "bg-white"}`} /></span>
                     </span>
                     <span className="mt-3 text-sm font-semibold">{label}</span>
                     <span className="mt-1 text-xs leading-4 text-muted-foreground">{description}</span>

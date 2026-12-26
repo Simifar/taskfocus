@@ -83,7 +83,7 @@ export function FocusMode({ task, onComplete, onToggleSubtask }: FocusModeProps)
       {/* Mini bar: always visible while a session exists, above the mobile tab bar. */}
       <div
         className={cn(
-          "fixed inset-x-3 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-40 md:inset-x-auto md:right-6 md:bottom-6 md:w-[360px]",
+          "fixed inset-x-3 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-40 lg:inset-x-auto lg:right-6 lg:bottom-6 lg:w-[360px]",
           expanded && "hidden",
         )}
       >
